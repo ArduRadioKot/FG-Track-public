@@ -6,7 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const W = 1000, H = 750;
 const canvas = document.getElementById('c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
 renderer.setClearColor(0x0a0b0b, 1);
@@ -104,7 +104,8 @@ async function init() {
   const TOTAL = CH.reduce((s, n) => s + n, 0);
   window.__total = TOTAL;
   function setLift(g, k) { g.o.position.set(g.rest.x, g.rest.y, g.rest.z + k); }
-  window.__renderFrame = function (i) {
+  window.__renderFrame = function (i, opts) {
+    opts = opts || {};
     let c = 0, n = i; while (c < CH.length - 1 && n >= CH[c]) { n -= CH[c]; c++; }
     const u = CH[c] > 1 ? n / (CH[c] - 1) : 0;
     let cam;
@@ -141,6 +142,9 @@ async function init() {
       setLift(byScrewA, byScrewA.lift * (1 - s)); setLift(byScrewB, byScrewB.lift * (1 - s));
     }
     byCover.o.position.set(0, 0, 0);
+    if (opts.dist) cam[3] = opts.dist;
+    if (opts.rot != null) cam[4] = opts.rot;
+    renderer.setClearColor(0x0a0b0b, opts.alpha ? 0 : 1);
     root.rotation.z = cam[4];
     root.updateMatrixWorld(true);
     const look = root.localToWorld(new THREE.Vector3(cam[0], cam[1], cam[2]));
