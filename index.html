@@ -4,22 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090c0a">
-  <meta name="description" content="FG-Track — умный трекер сноуборда: датчик на доске и мобильное приложение. Прыжки, вращения и статистика заезда без камер и инфраструктуры на трассе.">
-  <meta property="og:title" content="FG-Track — каждый прыжок в деталях">
-  <meta property="og:description" content="Датчик на доске и приложение: прыжки, вращения и статистика заезда без камер и инфраструктуры на трассе.">
+  <title>FG-Track — трекер для сноуборда: прыжки, вращения и статистика заезда</title>
+  <meta name="description" content="FG-Track — датчик на сноуборде и мобильное приложение. Считает прыжки, вращения, время в воздухе и скорость, без камер на трассе. Проект в разработке.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="FrogeeSoft, команда S.I.T">
+  <link rel="canonical" href="https://fgtrack.ru/">
   <meta property="og:type" content="website">
-  <title>FG-Track — трекер для сноуборда</title>
+  <meta property="og:site_name" content="FG-Track">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://fgtrack.ru/">
+  <meta property="og:title" content="FG-Track — каждый прыжок в деталях">
+  <meta property="og:description" content="Датчик на доске и приложение: прыжки, вращения, время в воздухе и скорость без камер на трассе.">
+  <meta property="og:image" content="https://fgtrack.ru/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Сноубордист на склоне ночью — FG-Track">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FG-Track — каждый прыжок в деталях">
+  <meta name="twitter:description" content="Датчик на доске и приложение: прыжки, вращения и статистика заезда.">
+  <meta name="twitter:image" content="https://fgtrack.ru/assets/og-image.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://fgtrack.ru/#org", "name": "FG-Track", "alternateName": "FrogeeSoft", "url": "https://fgtrack.ru/", "logo": "https://fgtrack.ru/assets/official-app-icon.png"}, {"@type": "WebSite", "@id": "https://fgtrack.ru/#site", "url": "https://fgtrack.ru/", "name": "FG-Track", "inLanguage": "ru-RU", "publisher": {"@id": "https://fgtrack.ru/#org"}}, {"@type": "WebPage", "@id": "https://fgtrack.ru/#page", "url": "https://fgtrack.ru/", "name": "FG-Track: трекер для сноуборда", "isPartOf": {"@id": "https://fgtrack.ru/#site"}, "about": {"@id": "https://fgtrack.ru/#org"}, "inLanguage": "ru-RU", "primaryImageOfPage": "https://fgtrack.ru/assets/og-image.jpg"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как FG-Track крепится на сноуборд?", "acceptedAnswer": {"@type": "Answer", "text": "Способ крепления для финальной версии ещё уточняется. Перед запуском мы покажем установку и результаты испытаний фиксации на доске."}}, {"@type": "Question", "name": "Сколько устройство работает без зарядки?", "acceptedAnswer": {"@type": "Answer", "text": "Подтверждённой автономности для финальной версии пока нет. Опубликуем её после испытаний прототипа."}}, {"@type": "Question", "name": "Где скачать FG-Track?", "acceptedAnswer": {"@type": "Answer", "text": "FG-Track — проект в разработке. Публикация в App Store и Google Play пока только запланирована."}}]}]}</script>
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/official-app-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=77">
+  <link rel="stylesheet" href="site.css?v=97">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'dark';
     try { if (localStorage.getItem('fg-track-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (_) {}
   </script>
-  <script src="script.js?v=77" defer></script>
+  <script src="script.js?v=97" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -62,50 +78,81 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="heroTitle">
-      <div class="hero-photo" role="img" aria-label="Сноубордист в прыжке на фоне синего неба и гор">
-        <img class="hero-photo-local" src="assets/snowboarder-local.webp" width="370" height="520" alt="" fetchpriority="high">
-        <img class="hero-photo-online" src="https://images.unsplash.com/photo-1739741432363-8f5fa6ef4e7d?auto=format&amp;fit=crop&amp;w=1350&amp;q=85" width="1350" height="1878" alt="" onerror="this.style.display='none'">
-      </div>
+      <svg class="hero-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#21aabe" stroke-linecap="round">
+          <path class="ln" d="M-40 760 C 280 780, 520 560, 760 420 S 1200 90, 1500 120" stroke-width="1.5"/>
+          <path class="ln" d="M-40 820 C 300 850, 560 640, 800 500 S 1220 190, 1500 220" stroke-width="1" opacity=".55"/>
+          <path class="ln" d="M-40 880 C 320 920, 600 720, 840 580 S 1240 290, 1500 320" stroke-width="1" opacity=".3"/>
+          <path class="ln dash" d="M520 700 C 640 420, 880 300, 1000 470" stroke-width="2" stroke-dasharray="3 12"/>
+          <circle class="dot" cx="1000" cy="470" r="6" fill="#21aabe" stroke="none"/>
+        </g>
+        <g stroke="rgba(241,245,239,.08)" stroke-width="1">
+          <path d="M360 0V900M720 0V900M1080 0V900M0 300H1440M0 600H1440"/>
+        </g>
+      </svg>
       <div class="hero-copy">
+        <p class="hero-kicker">Трекер для сноуборда</p>
         <h1 id="heroTitle">Каждый прыжок <span>в&nbsp;деталях</span></h1>
-        <p class="hero-lead">Компактный трекер для сноуборда, который фиксирует движение доски и помогает анализировать прыжки, вращения и результаты тренировок. Закрепи датчик на доске, подключи к смартфону и смотри, как ты катаешься.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#contact">Узнать о запуске <span aria-hidden="true">↘</span></a>
-          <a class="button button-secondary" href="#how">Как это работает</a>
-        </div>
+        <p class="hero-lead">Датчик на доске записывает отрыв, вращение и приземление. Смотри, как ты катаешься, после тренировки.</p>
       </div>
+      <img class="hero-device" src="assets/cad-iso-top.jpg" width="1110" height="850" alt="Корпус FG-Track: кнопка, световод и разъём USB-C" fetchpriority="high">
+      <nav class="chapters" aria-label="Разделы страницы">
+        <a href="#device"><b>Устройство</b><span>форма и детали</span></a>
+        <a href="#how"><b>Характеристики</b><span>семь узлов устройства</span></a>
+        <a href="#app"><b>Приложение</b><span>данные под рукой</span></a>
+        <a href="#features"><b>Возможности</b><span>прыжки и вращения</span></a>
+        <a href="#faq"><b>Вопросы</b><span>коротко и честно</span></a>
+      </nav>
     </section>
+
 
     <section class="assembly-section" id="how" aria-labelledby="howTitle">
       <div class="wrap section-head reveal">
         <div class="section-head-title">
-          <h2 id="howTitle">Сложное внутри, <em>простое снаружи</em></h2>
+          <h2 id="howTitle">Технические <em>характеристики</em></h2>
         </div>
-        <p>Три слоя устройства: питание, электроника и корпус. Никакого дополнительного оборудования на трассе.</p>
+        <p>Семь узлов устройства. Листай вниз: камера подлетает к каждому из них, а справа появляются его параметры.</p>
       </div>
       <div class="assembly-scroll" id="deviceAssembly">
         <div class="assembly-sticky">
           <div class="wrap assembly-layout">
-            <figure class="assembly-figure" aria-label="Сборка FG-Track: аккумулятор, плата, корпус, кнопка, световод и винты собираются при прокрутке">
+            <figure class="assembly-figure" aria-label="Внутри FG-Track: камера пролетает по узлам устройства при прокрутке">
               <div class="assembly-stage" aria-hidden="true">
-                <img class="assembly-first" src="assets/assembly/f00.webp" width="514" height="676" alt="">
+                <img class="assembly-first" src="assets/tour/f00.webp" width="1000" height="750" alt="">
                 <canvas class="assembly-canvas"></canvas>
+                <div class="tour-label" aria-hidden="true"><span class="tour-label-count">Разбор</span><b class="tour-label-name">Устройство в разборе</b></div>
               </div>
             </figure>
             <div class="assembly-copy">
-              <div class="assembly-progress" aria-hidden="true"><span></span><span></span><span></span></div>
-              <ol class="assembly-details">
-                <li class="assembly-step is-active">
-                  <button class="assembly-step-button" type="button" data-assembly-step="0" aria-current="step" aria-controls="assemblyDescription0">Аккумулятор</button>
-                  <p id="assemblyDescription0">Литий-полимерный, 250 мА·ч. Заряжается по USB-C, заряд виден в приложении.</p>
+              <p class="tour-hint">Внутри устройства</p>
+              <ol class="tour-rail">
+                <li class="tour-step is-active">
+                  <button class="tour-step-button" type="button" data-assembly-step="0" aria-controls="tourSpec0" aria-current="step"><span class="tour-dot" aria-hidden="true"></span><span class="tour-name">Аккумулятор<small>Питание</small></span></button>
+                  <div class="tour-spec" id="tourSpec0"><dl class="step-specs"><div><dt>Тип</dt><dd>литий-полимерный</dd></div><div><dt>Ёмкость</dt><dd>250 мА·ч</dd></div><div><dt>Заряд</dt><dd>виден в приложении</dd></div></dl></div>
                 </li>
-                <li class="assembly-step">
-                  <button class="assembly-step-button" type="button" data-assembly-step="1" aria-controls="assemblyDescription1">Плата с датчиком</button>
-                  <p id="assemblyDescription1">Процессор ARM Cortex-M4 измеряет ускорения и вращения доски, фиксирует удар при приземлении и передаёт данные на смартфон по Bluetooth Low Energy.</p>
+                <li class="tour-step">
+                  <button class="tour-step-button" type="button" data-assembly-step="1" aria-controls="tourSpec1"><span class="tour-dot" aria-hidden="true"></span><span class="tour-name">Плата<small>Электроника</small></span></button>
+                  <div class="tour-spec" id="tourSpec1"><dl class="step-specs"><div><dt>Размер</dt><dd>20 × 43,5 мм</dd></div><div><dt>На плате</dt><dd>процессор, датчик, радио и зарядка</dd></div></dl></div>
                 </li>
-                <li class="assembly-step">
-                  <button class="assembly-step-button" type="button" data-assembly-step="2" aria-controls="assemblyDescription2">Корпус</button>
-                  <p id="assemblyDescription2">Тонкий корпус с одной кнопкой и световой индикацией закрывает электронику. Способ крепления на доску ещё уточняется.</p>
+                <li class="tour-step">
+                  <button class="tour-step-button" type="button" data-assembly-step="2" aria-controls="tourSpec2"><span class="tour-dot" aria-hidden="true"></span><span class="tour-name">Процессор<small>Мозг устройства</small></span></button>
+                  <div class="tour-spec" id="tourSpec2"><dl class="step-specs"><div><dt>Ядро</dt><dd>ARM Cortex-M4</dd></div><div><dt>Задача</dt><dd>считает движение и передаёт данные на телефон</dd></div></dl></div>
+                </li>
+                <li class="tour-step">
+                  <button class="tour-step-button" type="button" data-assembly-step="3" aria-controls="tourSpec3"><span class="tour-dot" aria-hidden="true"></span><span class="tour-name">Датчик движения<small>Измерения</small></span></button>
+                  <div class="tour-spec" id="tourSpec3"><dl class="step-specs"><div><dt>Ускорения</dt><dd>до ±32 g</dd></div><div><dt>Вращение</dt><dd>до ±2000 °/с</dd></div><div><dt>Частота</dt><dd>100 замеров в секунду</dd></div></dl></div>
+                </li>
+                <li class="tour-step">
+                  <button class="tour-step-button" type="button" data-assembly-step="4" aria-controls="tourSpec4"><span class="tour-dot" aria-hidden="true"></span><span class="tour-name">Bluetooth<small>Связь</small></span></button>
+                  <div class="tour-spec" id="tourSpec4"><dl class="step-specs"><div><dt>Стандарт</dt><dd>Bluetooth Low Energy</dd></div><div><dt>Роли</dt><dd>телефон ведущий, трекер ведомый</dd></div><div><dt>Антенна</dt><dd>на плате</dd></div></dl></div>
+                </li>
+                <li class="tour-step">
+                  <button class="tour-step-button" type="button" data-assembly-step="5" aria-controls="tourSpec5"><span class="tour-dot" aria-hidden="true"></span><span class="tour-name">Зарядка<small>Разъём</small></span></button>
+                  <div class="tour-spec" id="tourSpec5"><dl class="step-specs"><div><dt>Разъём</dt><dd>USB-C</dd></div><div><dt>Питание</dt><dd>аккумулятор заряжается через порт на торце</dd></div></dl></div>
+                </li>
+                <li class="tour-step">
+                  <button class="tour-step-button" type="button" data-assembly-step="6" aria-controls="tourSpec6"><span class="tour-dot" aria-hidden="true"></span><span class="tour-name">Корпус<small>Снаружи</small></span></button>
+                  <div class="tour-spec" id="tourSpec6"><dl class="step-specs"><div><dt>Размер</dt><dd>22,4 × 48,2 × 9,5 мм</dd></div><div><dt>Управление</dt><dd>одна кнопка и световая индикация</dd></div><div><dt>Приложение</dt><dd>iOS 16.4+ и Android</dd></div></dl></div>
                 </li>
               </ol>
             </div>
@@ -113,6 +160,18 @@
         </div>
       </div>
     </section>
+
+    <section class="rider" aria-labelledby="riderTitle">
+      <div class="rider-photo" role="img" aria-label="Сноубордист в прыжке на фоне синего неба и гор">
+        <img class="hero-photo-local" src="assets/snowboarder-local.webp" width="370" height="520" alt="" loading="lazy">
+        <img class="hero-photo-online" src="https://images.unsplash.com/photo-1739741432363-8f5fa6ef4e7d?auto=format&amp;fit=crop&amp;w=1350&amp;q=85" width="1350" height="1878" alt="" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="wrap rider-copy">
+        <h2 id="riderTitle">Датчик на доске, <em>а не на руке</em></h2>
+        <p>Часы измеряют движение руки. FG-Track видит именно то, что делает доска: отрыв, вращение и приземление.</p>
+      </div>
+    </section>
+
 
     <section class="section device" id="device" aria-labelledby="deviceTitle">
       <div class="section-head reveal">
@@ -122,25 +181,15 @@
       </div>
       <div class="device-pair">
         <div class="device-left reveal">
-          <figure class="device-render">
-            <img src="assets/cad-iso-top.jpg" width="1110" height="850" loading="lazy" alt="Корпус FG-Track: кнопка, световод и разъём USB-C">
-          </figure>
           <p class="spec-lead"><strong>100</strong> замеров движения в секунду</p>
           <p class="spec-text">Небольшой датчик устанавливается на доску и измеряет её ускорения и вращения. Данные передаются на смартфон по Bluetooth, чтобы ты мог изучить движение после тренировки.</p>
         </div>
-        <div class="reveal">
-          <dl class="spec-list">
-            <div><dt>Процессор</dt><dd>ARM Cortex-M4</dd></div>
-            <div><dt>Измерения</dt><dd>Ускорения до ±32 g, вращение до ±2000 °/с, 100 замеров в секунду</dd></div>
-            <div><dt>Аккумулятор</dt><dd>250 мА·ч</dd></div>
-            <div><dt>Связь</dt><dd>Bluetooth Low Energy. Телефон ведущий, трекер ведомый</dd></div>
-            <div><dt>Зарядка</dt><dd>USB-C</dd></div>
-            <div><dt>Корпус</dt><dd>22,4 × 48,2 × 9,5 мм, одна кнопка и световая индикация</dd></div>
-            <div><dt>Приложение</dt><dd>iOS 16.4 и новее, Android. Маршрут по GPS телефона, сессии хранятся на телефоне</dd></div>
-          </dl>
-        </div>
+        <figure class="device-render reveal">
+          <img src="assets/assembly/f48.webp" width="514" height="676" loading="lazy" alt="Собранный FG-Track">
+        </figure>
       </div>
     </section>
+
 
     <section class="app" id="app" aria-labelledby="appTitle">
       <div class="app-inner">
@@ -150,25 +199,47 @@
           </div>
           <p><span class="nb">FG-Track</span> работает в паре с мобильным приложением. Подключай устройство, записывай тренировки и изучай статистику после заезда.</p>
         </div>
-        <div class="screens reveal" aria-label="Экраны приложения">
-          <figure><img src="assets/mockup-session.png" width="727" height="1498" loading="lazy" alt="Экран сессии: длительность, карта маршрута и таймлайн"><figcaption>Сессия</figcaption></figure>
-          <figure><img src="assets/mockup-home.png" width="727" height="1498" loading="lazy" alt="Главный экран: устройство подключено, сводка последней тренировки и список трюков"><figcaption>Главная</figcaption></figure>
-          <figure><img src="assets/mockup-replay.png" width="727" height="1498" loading="lazy" alt="Повтор трюка BS 180: визуализация доски, углы и время в воздухе"><figcaption>Повтор</figcaption></figure>
-          <figure><img src="assets/mockup-calibration.png" width="727" height="1498" loading="lazy" alt="Калибровка: стойка Regular или Goofy и положение датчика"><figcaption>Калибровка</figcaption></figure>
-        </div>
-        <div class="app-notes">
-          <article class="info-card reveal">
-            <h3>Live Ride</h3>
-            <p>Время заезда, скорость по GPS, число прыжков, последний трюк, время в воздухе и сила приземления.</p>
-          </article>
-          <article class="info-card reveal">
-            <h3>Итоги и история</h3>
-            <p>Дистанция, максимальная и средняя скорость, время в воздухе, углы вращений и лента событий.</p>
-          </article>
-          <article class="info-card reveal">
-            <h3>Экспорт и отладка</h3>
-            <p>Выгрузка сессий в CSV и JSON. Режим отладки с графиками датчика движения.</p>
-          </article>
+      </div>
+      <div class="app-scroll" id="appScroll">
+        <div class="app-sticky">
+          <div class="app-tabs">
+            <div class="app-tablist" role="tablist" aria-label="Возможности приложения">
+            <div class="app-card" role="presentation">
+              <button class="app-card-core" role="tab" id="tab0" aria-selected="true" aria-controls="panel0" data-app-tab="0">
+                <span class="app-card-tag">Во время заезда</span>
+                <b>Live Ride</b>
+                <span class="app-card-text">Время заезда, скорость по GPS, число прыжков, последний трюк, время в воздухе и сила приземления.</span>
+              </button>
+            </div>
+            <div class="app-card" role="presentation">
+              <button class="app-card-core" role="tab" id="tab1" aria-selected="false" aria-controls="panel0" data-app-tab="1" tabindex="-1">
+                <span class="app-card-tag">После катания</span>
+                <b>Итоги и история</b>
+                <span class="app-card-text">Дистанция, максимальная и средняя скорость, время в воздухе, углы вращений и лента событий.</span>
+              </button>
+            </div>
+            <div class="app-card" role="presentation">
+              <button class="app-card-core" role="tab" id="tab2" aria-selected="false" aria-controls="panel0" data-app-tab="2" tabindex="-1">
+                <span class="app-card-tag">Разбор прыжка</span>
+                <b>Повтор трюка</b>
+                <span class="app-card-text">Визуализация доски, углы и время в воздухе для каждого прыжка.</span>
+              </button>
+            </div>
+            <div class="app-card" role="presentation">
+              <button class="app-card-core" role="tab" id="tab3" aria-selected="false" aria-controls="panel0" data-app-tab="3" tabindex="-1">
+                <span class="app-card-tag">Для своих данных</span>
+                <b>Экспорт и отладка</b>
+                <span class="app-card-text">Выгрузка сессий в CSV и JSON. Калибровка стойки и режим отладки с графиками датчика.</span>
+              </button>
+            </div>
+            </div>
+            <div class="app-phone" id="panel0" role="tabpanel" aria-live="polite">
+            <img class="is-on" src="assets/mockup-home.png" width="727" height="1498" alt="Главный экран: устройство подключено, сводка последней тренировки и список трюков">
+            <img src="assets/mockup-session.png" width="727" height="1498" loading="lazy" alt="Экран сессии: длительность, карта маршрута и таймлайн">
+            <img src="assets/mockup-replay.png" width="727" height="1498" loading="lazy" alt="Повтор трюка BS 180: визуализация доски, углы и время в воздухе">
+            <img src="assets/mockup-calibration.png" width="727" height="1498" loading="lazy" alt="Калибровка: стойка Regular или Goofy и положение датчика">
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -185,14 +256,6 @@
           <li class="reveal"><span class="feature-fig">23,1 км/ч</span><h3>Каждый метр имеет значение</h3><p>Запись маршрута, скорости, дистанции и длительности тренировки через GPS смартфона.</p></li>
           <li class="reveal"><span class="feature-fig">Goofy</span><h3>Готов с первой настройки</h3><p>Выбери стойку и положение сенсора. <span class="nb">FG-Track</span> учитывает ориентацию датчика при измерениях.</p></li>
         </ul>
-      </div>
-    </section>
-
-    <section class="rider" aria-labelledby="riderTitle">
-      <img src="assets/swnowboard-action.png" width="1672" height="941" loading="lazy" alt="Сноубордист на склоне ночью">
-      <div class="wrap rider-copy">
-        <h2 id="riderTitle">Меньше догадок, <em>больше прогресса</em></h2>
-        <p>Неважно, тренируешь первые 180° или работаешь над новым трюком. Важно понимать, что происходит на самом деле.</p>
       </div>
     </section>
 
@@ -230,6 +293,8 @@
       </div>
     </section>
   </main>
+
+  <a class="float-cta" href="#contact"><span>В разработке</span><b>Узнать о запуске <i aria-hidden="true">↘</i></b></a>
 
   <footer class="footer">
     <div class="footer-row">

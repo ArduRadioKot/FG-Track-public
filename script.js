@@ -123,16 +123,17 @@
   const assembly = $('#deviceAssembly');
   if (assembly) {
     const sticky = $('.assembly-sticky', assembly);
-    const items = $$('.assembly-step', assembly);
+    const items = $$('.tour-step', assembly);
     const buttons = $$('[data-assembly-step]', assembly);
-    const segments = $$('.assembly-progress > span', assembly);
+    const segments = [];
     const shortScreen = matchMedia('(max-height: 600px)');
     const clamp = v => Math.max(0, Math.min(1, v));
     const ease = v => { const t = clamp(v); return t * t * (3 - 2 * t); };
     let enabled = false, raf = 0, current = -1;
 
     // Frames of the real assembly (rendered from the STL model), played by scroll position.
-    const FRAMES = 49;
+    const FRAMES = 98;
+    const CHAPTERS = [0, 8, 22, 32, 46, 60, 72, 84, 98];   // first frame of the intro and of each of the seven nodes
     const stage = $('.assembly-stage', assembly);
     const canvas = $('.assembly-canvas', assembly);
     const ctx = canvas.getContext('2d');
@@ -177,7 +178,7 @@
         const img = new Image();
         img.decoding = 'async';
         img.onload = () => { if (Math.abs(i - wanted) < 3 || i === 0) { drawn = ''; drawFrame(wanted); } };
-        img.src = `assets/assembly/f${String(i).padStart(2, '0')}.webp`;
+        img.src = `assets/tour/f${String(i).padStart(2, '0')}.webp`;
         frames.push(img);
       }
     }
@@ -202,16 +203,26 @@
       const distance = Math.max(1, assembly.offsetHeight - sticky.offsetHeight);
       return clamp((top - assembly.getBoundingClientRect().top) / distance);
     }
+    const labelCount = $('.tour-label-count', assembly), labelName = $('.tour-label-name', assembly);
+    const TAGS = ['Разбор', ...$$('.tour-name small', assembly).map(n => n.textContent.trim())];
+    const NAMES = ['Устройство в разборе', ...$$('.tour-name', assembly).map(n => n.firstChild.textContent.trim())];
+    function chapterOf(pos) { let c = 0; while (c < CHAPTERS.length - 2 && pos >= CHAPTERS[c + 1]) c++; return c; }
+    function updateTour(pos) {
+      const c = chapterOf(pos);
+      setStep(c === 0 ? -1 : c - 1);
+      if (labelCount) labelCount.textContent = c === 0 ? 'Разбор' : TAGS[c];
+      if (labelName) labelName.textContent = NAMES[c];
+    }
     function renderAssembly() {
       raf = 0;
       if (!enabled) return;
       target = readProgress();
       // critically damped follow: fast when far, soft when close
-      shown += (target - shown) * 0.14;
-      if (Math.abs(target - shown) < 0.0004) shown = target;
+      shown += (target - shown) * 0.075;
+      if (Math.abs(target - shown) < 0.0003) shown = target;
       drawFrame(shown * (FRAMES - 1));
       segments.forEach((seg, i) => seg.style.setProperty('--fill', String(clamp(shown * 3 - i))));
-      setStep(Math.min(2, Math.floor(target * 3)));
+      updateTour(shown * (FRAMES - 1));
       if (shown !== target) raf = requestAnimationFrame(renderAssembly);
     }
     const schedule = () => { if (enabled && !raf) raf = requestAnimationFrame(renderAssembly); };
@@ -225,7 +236,7 @@
       if (!enabled) { setStep(index); return; }
       const top = parseFloat(getComputedStyle(sticky).top) || 0;
       const distance = Math.max(1, assembly.offsetHeight - sticky.offsetHeight);
-      scrollTo({ top: scrollY + assembly.getBoundingClientRect().top - top + distance * [0, .48, .99][index], behavior: 'smooth' });
+      scrollTo({ top: scrollY + assembly.getBoundingClientRect().top - top + distance * (CHAPTERS[index + 1] + 1) / (FRAMES - 1), behavior: 'smooth' });
     }));
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', configure, { passive: true });
@@ -328,4 +339,63 @@
     }, { threshold: .45 });
     io.observe(jump);
   }
+})();
+
+/* Floating CTA appears once the hero is scrolled past. */
+(() => {
+  const cta = document.querySelector('.float-cta');
+  const hero = document.querySelector('.hero');
+  const contact = document.querySelector('#contact');
+  if (!cta || !hero) return;
+  const update = () => {
+    const past = window.scrollY > hero.offsetHeight * 0.8;
+    const atEnd = contact && contact.getBoundingClientRect().top < window.innerHeight * 0.7;
+    cta.classList.toggle('is-shown', past && !atEnd);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+/* App cards: the scene is pinned, scroll position picks the card, the phone follows. */
+(() => {
+  const scene = document.querySelector('#appScroll');
+  const tabs = [...document.querySelectorAll('[data-app-tab]')];
+  const shots = [...document.querySelectorAll('.app-phone img')];
+  if (!scene || !tabs.length) return;
+  const sticky = scene.querySelector('.app-sticky');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = matchMedia('(max-width: 820px), (max-height: 600px)');
+  let cur = -1, raf = 0;
+  const pick = (i) => {
+    if (i === cur) return;
+    cur = i;
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    shots.forEach((im, k) => im.classList.toggle('is-on', k === i));
+  };
+  const pinned = () => !reduce && !narrow.matches;
+  const read = () => {
+    raf = 0;
+    scene.classList.toggle('is-pinned', pinned());
+    if (!pinned()) return;
+    const top = parseFloat(getComputedStyle(sticky).top) || 0;
+    const dist = Math.max(1, scene.offsetHeight - sticky.offsetHeight);
+    const p = Math.max(0, Math.min(0.9999, (top - scene.getBoundingClientRect().top) / dist));
+    pick(Math.floor(p * tabs.length));
+  };
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(read); };
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule, { passive: true });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      if (!pinned()) { pick(i); return; }
+      const top = parseFloat(getComputedStyle(sticky).top) || 0;
+      const dist = Math.max(1, scene.offsetHeight - sticky.offsetHeight);
+      scrollTo({ top: scrollY + scene.getBoundingClientRect().top - top + dist * ((i + 0.5) / tabs.length), behavior: 'smooth' });
+    });
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; tabs[n].focus(); tabs[n].click(); }
+    });
+  });
+  read();
 })();
