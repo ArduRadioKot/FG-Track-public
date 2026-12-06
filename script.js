@@ -132,8 +132,8 @@
     let enabled = false, raf = 0, current = -1;
 
     // Frames of the real assembly (rendered from the STL model), played by scroll position.
-    const FRAMES = 98;
-    const CHAPTERS = [0, 8, 22, 32, 46, 60, 72, 84, 98];   // first frame of the intro and of each of the seven nodes
+    const FRAMES = 294;
+    const CHAPTERS = [0, 24, 66, 96, 138, 180, 216, 252, 294];   // first frame of the intro and of each of the seven nodes
     const stage = $('.assembly-stage', assembly);
     const canvas = $('.assembly-canvas', assembly);
     const ctx = canvas.getContext('2d');
@@ -162,7 +162,7 @@
       if (lo < 0) return;
       const hi = ready(Math.min(FRAMES - 1, lo + 1)) ? Math.min(FRAMES - 1, lo + 1) : lo;
       const t = hi === lo ? 0 : Math.max(0, Math.min(1, pos - lo));
-      const key = `${lo}:${hi}:${Math.round(t * 40)}`;
+      const key = `${lo}:${hi}:${Math.round(t * 255)}`;
       if (key === drawn) return;
       drawn = key;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -177,7 +177,7 @@
       for (let i = 0; i < FRAMES; i++) {
         const img = new Image();
         img.decoding = 'async';
-        img.onload = () => { if (Math.abs(i - wanted) < 3 || i === 0) { drawn = ''; drawFrame(wanted); } };
+        img.onload = () => { if (img.decode) img.decode().catch(() => {}); if (Math.abs(i - wanted) < 3 || i === 0) { drawn = ''; drawFrame(wanted); } };
         img.src = `assets/tour/f${String(i).padStart(2, '0')}.webp`;
         frames.push(img);
       }
@@ -197,7 +197,7 @@
         else buttons[i].removeAttribute('aria-current');
       });
     }
-    let target = 0, shown = 0;
+    let target = 0, shown = 0, lastT = 0;
     function readProgress() {
       const top = parseFloat(getComputedStyle(sticky).top) || 0;
       const distance = Math.max(1, assembly.offsetHeight - sticky.offsetHeight);
@@ -218,12 +218,14 @@
       if (!enabled) return;
       target = readProgress();
       // critically damped follow: fast when far, soft when close
-      shown += (target - shown) * 0.075;
-      if (Math.abs(target - shown) < 0.0003) shown = target;
+      const now = performance.now(), dt = Math.min(64, now - (lastT || now - 16));
+      lastT = now;
+      shown += (target - shown) * (1 - Math.exp(-dt / 140));
+      if (Math.abs(target - shown) < 0.00002) shown = target;
       drawFrame(shown * (FRAMES - 1));
       segments.forEach((seg, i) => seg.style.setProperty('--fill', String(clamp(shown * 3 - i))));
       updateTour(shown * (FRAMES - 1));
-      if (shown !== target) raf = requestAnimationFrame(renderAssembly);
+      if (shown !== target) raf = requestAnimationFrame(renderAssembly); else lastT = 0;
     }
     const schedule = () => { if (enabled && !raf) raf = requestAnimationFrame(renderAssembly); };
     function configure() {

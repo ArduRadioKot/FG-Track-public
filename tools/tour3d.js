@@ -100,7 +100,7 @@ async function init() {
     usb:   [0.05, -17, 6, 56, -0.2],
     caseV: [0, 0, 6, 150, -0.95]
   };
-  const CH = [8, 14, 10, 14, 14, 12, 12, 14];   // frames per chapter
+  const CH = [24, 42, 30, 42, 42, 36, 36, 42];   // frames per chapter
   const TOTAL = CH.reduce((s, n) => s + n, 0);
   window.__total = TOTAL;
   function setLift(g, k) { g.o.position.set(g.rest.x, g.rest.y, g.rest.z + k); }
