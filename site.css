@@ -269,6 +269,19 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: 62ch; }
 .contact-copy p { max-width: 50ch; margin: 22px 0 30px; font-size: 1.1rem; }
 .contact .button-primary { background: #061316; color: #f1f5ef; border-color: #061316; }
 .contact .button-primary:hover { background: #f1f5ef; color: #061316; border-color: #f1f5ef; }
+.contact-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 36px; max-width: 760px; }
+.contact-link { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 108px; padding: 18px 20px; border-radius: 22px; border: 1px solid rgba(6, 19, 22, .22); background: rgba(6, 19, 22, .08); color: #061316; text-decoration: none; transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease); }
+.contact-link span { font-size: .82rem; font-weight: 600; opacity: .7; }
+.contact-link strong { font-size: 1.02rem; font-weight: 700; overflow-wrap: anywhere; padding-right: 18px; }
+.contact-link b { position: absolute; top: 16px; right: 18px; font-weight: 600; transition: transform .25s var(--ease); }
+.contact-link:hover { background: rgba(6, 19, 22, .16); border-color: rgba(6, 19, 22, .4); transform: translateY(-2px); }
+.contact-link:hover b { transform: translate(2px, -2px); }
+.contact-link:focus-visible { outline: 2px solid #061316; outline-offset: 3px; }
+.contact-link-primary { grid-column: 1 / -1; min-height: 128px; background: #061316; border-color: #061316; color: #f1f5ef; }
+.contact-link-primary:hover { background: #10262b; border-color: #10262b; }
+.contact-link-primary strong { font-size: clamp(1.1rem, 2.2vw, 1.5rem); }
+@media (max-width: 640px) { .contact-actions { grid-template-columns: 1fr; } .contact-link, .contact-link-primary { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .contact-link, .contact-link b { transition: none; } .contact-link:hover { transform: none; } }
 
 /* Footer: the deck's cover wordmark, white FG-, teal TRACK, white full stop */
 .footer { width: var(--container); margin-inline: auto; padding: 70px 0 30px; }
