@@ -29,13 +29,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=109">
+  <link rel="stylesheet" href="site.css?v=112">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'dark';
     try { if (localStorage.getItem('fg-track-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (_) {}
   </script>
-  <script src="script.js?v=106" defer></script>
+  <script src="script.js?v=112" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -50,6 +50,7 @@
           <a href="#app">Приложение</a>
           <a href="#features">Возможности</a>
           <a href="#faq">Вопросы</a>
+          <a href="#apply">Заявка</a>
         </nav>
         <div class="header-actions">
           <button class="header-search-mobile" type="button" data-header-search aria-label="Поиск по странице"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3m2.3-5.2A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z"/></svg></button>
@@ -65,6 +66,7 @@
     <a href="#app">Приложение</a>
     <a href="#features">Возможности</a>
     <a href="#faq">Вопросы</a>
+    <a href="#apply">Заявка</a>
     <a class="mobile-menu-contact" href="mailto:frogeesoft.team@gmail.com">Связаться с командой</a>
   </nav>
   <dialog class="header-search-dialog" id="headerSearchDialog" aria-label="Поиск по странице">
@@ -168,7 +170,7 @@
       </div>
       <div class="wrap rider-copy">
         <h2 id="riderTitle">Датчик на доске, вся аналитика - в кармане</h2>
-        <p>Часы измеряют движение руки. <span class="nb">FG-Track</span> видит именно то, что делает доска: отрыв, вращение и приземление.</p>
+        <p><span class="nb">FG-Track</span> видит именно то, что делает доска: отрыв, вращение и приземление. После заезда вы получаете подробную аналитику в приложении</p>
       </div>
     </section>
 
@@ -282,13 +284,62 @@
       </div>
     </section>
 
+    <section class="section apply" id="apply" aria-labelledby="applyTitle">
+      <div class="apply-grid">
+        <div class="apply-intro reveal">
+          <h2 id="applyTitle">Стань <em>тестером</em></h2>
+<!--          <p class="apply-lead">Оставь заявку на тестирование прототипа или на покупку. Расскажем о ходе разработки и напишем, когда появятся первые устройства.</p>-->
+          <div class="apply-side">
+            <img class="apply-qr" src="assets/qr-apply.svg" width="168" height="168" alt="QR-код со ссылкой на форму заявки" loading="lazy">
+          </div>
+        </div>
+        <!--
+          Заявки отправляются на почту через сервис FormSubmit (formsubmit.co), без регистрации.
+          Адрес берётся из ссылки «Почта» в блоке контактов.
+          Первая заявка придёт письмом «Activate Form»: нажмите в нём кнопку активации, после этого заявки начнут приходить.
+          В том же письме FormSubmit даст случайный адрес-псевдоним. Его можно вписать в data-endpoint
+          (https://formsubmit.co/ajax/<псевдоним>), чтобы почта не светилась в запросах.
+        -->
+        <form class="apply-form reveal" id="applyForm" data-endpoint="" novalidate>
+          <input class="apply-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <fieldset class="apply-type">
+            <legend>Что тебя интересует</legend>
+            <label><input type="radio" name="type" value="Отслеживать проект" checked><span>Отслеживать проект</span></label>
+            <label><input type="radio" name="type" value="Покупка"><span>Покупка</span></label>
+            <label><input type="radio" name="type" value="Поддержать проект"><span>Поддержать проект</span></label>
+          </fieldset>
+          <div class="apply-row">
+            <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+            <label class="field"><span>Email или Telegram</span><input type="text" name="contact" required maxlength="120" placeholder="you@mail.ru или @nick"></label>
+          </div>
+          <div class="apply-row">
+            <label class="field"><span>Город или курорт <i>необязательно</i></span><input type="text" name="city" autocomplete="address-level2" maxlength="80"></label>
+            <label class="field"><span>Уровень катания</span>
+              <select name="level">
+                <option value="Новичок">Новичок</option>
+                <option value="Уверенно катаюсь" selected>Уверенно катаюсь</option>
+                <option value="Прыгаю в парке">Прыгаю в парке</option>
+                <option value="Профи / тренер">Профи / тренер</option>
+              </select>
+            </label>
+          </div>
+          <label class="field"><span>Комментарий <i>необязательно</i></span><textarea name="comment" rows="3" maxlength="1000" placeholder="Где и как часто катаешься, что хочешь отслеживать"></textarea></label>
+          <label class="apply-consent"><input type="checkbox" name="consent" required><span>Согласен на обработку указанных данных, чтобы команда <span class="nb">FG-Track</span> связалась со мной по заявке.</span></label>
+          <div class="apply-submit">
+            <button class="button button-primary" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
+            <p class="apply-status" id="applyStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <section class="section contact" id="contact" aria-labelledby="contactTitle">
       <div class="contact-card reveal">
         <img class="mascot" src="assets/official-fg-track-logo.webp" width="450" height="450" alt="Маскот FG-Track: лягушка в шапке и шарфе" loading="lazy">
         <div class="contact-copy">
           <h2 id="contactTitle">Каждый заезд <em>расскажет больше</em></h2>
           <p><span class="nb">FG-Track</span> создаётся для тех, кто хочет лучше понимать своё катание. Устройство сейчас в разработке. Напиши команде, чтобы узнать о ходе разработки и будущем запуске.</p>
-<!--          <a class="button button-primary" href="mailto:frogeesoft.team@gmail.com?subject=FG-Track">Узнать о старте продаж <span aria-hidden="true">↗</span></a>-->
+<!--          <a class="button button-primary" href="#apply">Оставить заявку <span aria-hidden="true">↗</span></a>-->
           <div class="contact-actions" aria-label="Контакты">
             <a class="contact-link contact-link-primary" href="mailto:frogeesoft.team@gmail.com"><span>Почта</span><strong>frogeesoft.team@gmail.com</strong><b aria-hidden="true">↗</b></a>
             <a class="contact-link" href="https://t.me/SIT_team" target="_blank" rel="noreferrer"><span>Telegram</span><strong>@SIT_team</strong><b aria-hidden="true">↗</b></a>
@@ -300,7 +351,7 @@
     </section>
   </main>
 
-  <a class="float-cta" href="#contact"><span>В разработке</span><b>Узнать о запуске <i aria-hidden="true">↘</i></b></a>
+  <a class="float-cta" href="#apply"><span>В разработке</span><b>Узнать о запуске <i aria-hidden="true">↘</i></b></a>
 
   <footer class="footer">
     <div class="footer-row">

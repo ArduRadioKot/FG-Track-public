@@ -347,7 +347,7 @@
 (() => {
   const cta = document.querySelector('.float-cta');
   const hero = document.querySelector('.hero');
-  const contact = document.querySelector('#contact');
+  const contact = document.querySelector('#apply') || document.querySelector('#contact');
   if (!cta || !hero) return;
   const update = () => {
     const past = window.scrollY > hero.offsetHeight * 0.8;
@@ -399,5 +399,59 @@
       if (d) { e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; tabs[n].focus(); tabs[n].click(); }
     });
   });
+
   read();
+})();
+
+/* Apply form: sends the request to the team's email via FormSubmit; falls back to a prefilled email. */
+(() => {
+  'use strict';
+  const form = document.getElementById('applyForm');
+  if (!form) return;
+  const status = document.getElementById('applyStatus');
+  const consent = form.querySelector('.apply-consent');
+  const btn = form.querySelector('button[type="submit"]');
+  const setStatus = (text, kind) => { status.textContent = text; status.className = 'apply-status' + (kind ? ' is-' + kind : ''); };
+  const labels = { type: 'Тип заявки', name: 'Имя', contact: 'Контакт', city: 'Город или курорт', level: 'Уровень катания', comment: 'Комментарий' };
+  const mail = document.querySelector('a[href^="mailto:"]');
+  const to = mail ? mail.getAttribute('href').replace(/^mailto:/, '').split('?')[0] : '';
+  const endpoint = (form.dataset.endpoint || '').trim() || (to ? 'https://formsubmit.co/ajax/' + to : '');
+  const openMail = (subject, body) => { location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); };
+
+  form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true' && e.target.value.trim()) e.target.removeAttribute('aria-invalid'); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+    consent.classList.remove('is-invalid');
+    const invalid = [...form.querySelectorAll('input[required], textarea[required]')].filter(el => !(el.type === 'checkbox' ? el.checked : el.value.trim()));
+    if (invalid.length) {
+      invalid.forEach(el => el.type === 'checkbox' ? consent.classList.add('is-invalid') : el.setAttribute('aria-invalid', 'true'));
+      invalid[0].focus();
+      setStatus('Заполни имя, контакт и подтверди согласие.', 'error');
+      return;
+    }
+    const data = new FormData(form);
+    if (String(data.get('_honey') || '')) return;
+    const fields = Object.keys(labels).map(k => [labels[k], String(data.get(k) || '').trim()]).filter(([, v]) => v);
+    const subject = 'Заявка FG-Track: ' + data.get('type');
+    const body = fields.map(([l, v]) => l + ': ' + v).join('\n');
+    if (!endpoint) { openMail(subject, body); return; }
+
+    btn.disabled = true;
+    setStatus('Отправляем…');
+    try {
+      const payload = Object.fromEntries(fields);
+      Object.assign(payload, { _subject: subject, _template: 'table', _captcha: 'false' });
+      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.status);
+      form.reset();
+      setStatus('Готово! Заявка отправлена, мы скоро напишем.', 'ok');
+    } catch (_) {
+      setStatus('Не получилось отправить с сайта. Открываем почту с готовым письмом.', 'error');
+      openMail(subject, body);
+    } finally {
+      btn.disabled = false;
+    }
+  });
 })();
